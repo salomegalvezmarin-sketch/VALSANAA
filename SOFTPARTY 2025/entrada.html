@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Entrada</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="entrada.css">
+</head>
+<body>
+  <div class="container">
+    <h2>🚗 Registro de Entrada</h2>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="text-center">
+                        <i class="bi bi-person-bounding-box" style="font-size: 60px;"></i>
+                        <h1>Registrar</h1>
+                    </div>
+    
+                    <form action="/action_page.php">
+                        <div class="mb-3 mt-3">
+                            <label for="fname" class="form-label">Nombres completos:</label>
+                            <input type="name" class="form-control" id="name1" placeholder="inserte su nombre"
+                                name="name">
+                        </div>
+                        <div class="mb-3 mt-3">
+                            <label for="lname" class="form-label"> Apellidos completos:</label>
+                            <input type="name" class="form-control" id="name1" placeholder="inserte su nombre"
+                                name="name">
+                        </div>
+                        <div class="mb-3 mt-3">
+                            <label for="id" class="form-label">Documento de Identidad:</label>
+                            <input type="id" class="form-control" id="idl1v  " placeholder="insere documento"
+                                name="id">
+                        </div>
+                        <div class="mb-3">
+                            <label for="pwd" class="form-label">Contraseña:</label>
+                            <input type="password" class="form-control" id="pwd1" placeholder="Enter password"
+                                name="pswd">
+                        </div>
+                        <div class="form-check mb-3">
+                            <label class="form-check-label">
+                                <input class="form-check-input" type="checkbox" name="remember"> Recuerdame
+                            </label>
+                        </div>
+                        <div class="d-grid">
+                            <button type="enviar" style="background-color: rgb(255, 0, 34);" class="btn btn-primary btn-block">enviar</button>
+                          </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    
+            </div>
+        </div>
+    </div>
+    
+    </div>
+
+    <div id="contador">00:00:00</div>
+    <div id="cobro">Total: $0 COP</div>
+  </div>
+
+  <script>
+    let segundos = 0;
+    let intervalo;
+
+    function actualizarContador() {
+      segundos++;
+      const horas = Math.floor(segundos / 3600);
+      const minutos = Math.floor((segundos % 3600) / 60);
+      const seg = segundos % 60;
+
+      document.getElementById("contador").textContent =
+        `${String(horas).padStart(2, '0')}:${String(minutos).padStart(2, '0')}:${String(seg).padStart(2, '0')}`;
+
+      const cobro = Math.ceil(segundos / 3600) * 1500;
+      document.getElementById("cobro").textContent = `Total: $${cobro} COP`;
+    }
+
+    document.getElementById("entradaForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const placa = document.getElementById("placa").value;
+      if (placa.trim() === "") return;
+
+      if (!intervalo) {
+        intervalo = setInterval(actualizarContador, 1000);
+      }
+
+      fetch("php/entrada.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `placa=${encodeURIComponent(placa)}`
+      }).then(res => res.text()).then(data => {
+        console.log("Entrada registrada:", data);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Descargar Factura</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="factura.css">
+</head>
+<body>
+  <div class="container">
+    <h2>📄 Descargar Factura</h2>
+    <form action="php/factura.php" method="GET">
+      <label for="id">ID del registro</label>
+      <input type="number" name="id" placeholder="Ej: 102" required>
+      <button type="submit">Descargar PDF</button>
+    </form>
+  </div>
+</body>
+</html>
